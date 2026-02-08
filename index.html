@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Maggi Noise Meter ☀️</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-container">
+        <header>
+            <h1>Maggi Noise Meter ☀️</h1>
+        </header>
+        
+        <div class="gauge-wrapper">
+            <canvas id="gaugeCanvas" width="400" height="400"></canvas>
+            <div id="dbDisplay" class="db-display">0 dB</div>
+        </div>
+
+        <div class="stats-container">
+            <div class="stat-item">
+                <span class="label">Máximo</span>
+                <span id="maxDb" class="value">0 dB</span>
+            </div>
+            <div class="stat-item">
+                <span class="label">Promedio</span>
+                <span id="avgDb" class="value">0 dB</span>
+            </div>
+        </div>
+
+        <div class="controls">
+            <button id="startBtn" class="btn primary">Iniciar Micrófono 🔥</button>
+        </div>
+
+        <div id="alertBox" class="alert hidden">
+            ⚠️ PELIGRO: EXCESO DE RUIDO (>100 dB) ⚠️
+        </div>
+    </div>
+    <script src="app.js"></script>
+</body>
+</html>
