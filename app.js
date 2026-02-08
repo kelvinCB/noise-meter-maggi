@@ -13,6 +13,7 @@ let dataArray;
 let animationId;
 
 let currentDb = 0;
+let smoothedDb = 0;
 let maxDb = 0;
 let totalDb = 0;
 let dbCount = 0;
@@ -68,8 +69,8 @@ function drawGauge() {
         ctx.fillText(i, tx, ty);
     }
 
-    // Draw Needle
-    const needleAngle = startAngle + (Math.min(currentDb, 120) / 120) * (endAngle - startAngle);
+    // Draw Needle (using smoothed value)
+    const needleAngle = startAngle + (Math.min(smoothedDb, 120) / 120) * (endAngle - startAngle);
     ctx.beginPath();
     ctx.moveTo(centerX, centerY);
     ctx.lineTo(centerX + Math.cos(needleAngle) * (radius - 20), centerY + Math.sin(needleAngle) * (radius - 20));
@@ -117,11 +118,13 @@ function update() {
     const average = sum / dataArray.length;
     
     // Simple dB estimation mapping (0-255 -> 0-120 dB)
-    // Note: This is an approximation for visual purposes
     currentDb = Math.round((average / 255) * 120);
 
+    // Smoothing (Interpolation) for the needle
+    smoothedDb += (currentDb - smoothedDb) * 0.15;
+
     // Update Display
-    dbDisplay.textContent = `${currentDb} dB`;
+    dbDisplay.textContent = `${Math.round(smoothedDb)} dB`;
 
     // Max & Avg logic
     if (currentDb > maxDb) {
@@ -134,10 +137,12 @@ function update() {
     avgDbDisplay.textContent = `${Math.round(totalDb / dbCount)} dB`;
 
     // Alert Logic
-    if (currentDb >= 100) {
+    if (smoothedDb >= 100) {
         alertBox.classList.remove('hidden');
+        document.body.style.backgroundColor = '#300';
     } else {
         alertBox.classList.add('hidden');
+        document.body.style.backgroundColor = '#0b0b0d';
     }
 
     drawGauge();
