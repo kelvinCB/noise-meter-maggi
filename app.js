@@ -4,6 +4,7 @@ const dbDisplay = document.getElementById('dbDisplay');
 const maxDbDisplay = document.getElementById('maxDb');
 const avgDbDisplay = document.getElementById('avgDb');
 const startBtn = document.getElementById('startBtn');
+const resetBtn = document.getElementById('resetBtn');
 const alertBox = document.getElementById('alertBox');
 
 let audioContext;
@@ -150,6 +151,14 @@ function update() {
 
 startBtn.addEventListener('click', () => {
     startMicrophone();
+});
+
+resetBtn.addEventListener('click', () => {
+    maxDb = 0;
+    totalDb = 0;
+    dbCount = 0;
+    maxDbDisplay.textContent = '0 dB';
+    avgDbDisplay.textContent = '0 dB';
 });
 
 // Initial draw
